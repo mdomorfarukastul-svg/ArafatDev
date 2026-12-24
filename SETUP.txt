@@ -1,0 +1,14 @@
+সেটআপ (Vercel)
+
+১. টেলিগ্রামে @BotFather → /revoke → আপনার বট → নতুন টোকেন নিন (পুরোনোটা চ্যাটে শেয়ার হয়ে গেছে)।
+২. আপনার বটে গিয়ে /start পাঠান। তারপর ব্রাউজারে খুলুন:
+   https://api.telegram.org/bot<নতুন_টোকেন>/getUpdates
+   "chat":{"id": ...} এর সংখ্যাটাই আপনার Chat ID।
+৩. Vercel → Project → Settings → Environment Variables:
+   TELEGRAM_BOT_TOKEN = নতুন টোকেন
+   TELEGRAM_CHAT_ID   = আপনার Chat ID
+৪. index.html, logo.png, api ফোল্ডার ও email-logos ফোল্ডার একসাথে প্রজেক্টের রুটে রেখে Deploy (বা Redeploy) করুন।
+
+নোট:
+- index.html ফাইল সরাসরি ফোনে খুললে ফর্ম কাজ করবে না; Vercel-এ deploy করা লাগবে।
+- কোডটি GitHub-এ রাখলে রিপোজিটরি private রাখুন (api/contact.js-এ ইমেইল API-র ঠিকানা আছে)।
