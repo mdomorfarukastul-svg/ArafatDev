@@ -6,15 +6,16 @@ const hits = new Map(); // best-effort rate limit: 3 messages / 10 minutes / IP
 const strip = v => String(v || '').replace(/[\s"'<>]/g, '');
 function telegramConfig() {
   return {
-    token: strip(process.env.TELEGRAM_BOT_TOKEN).replace(/^bot/i, ''),
-    chat: strip(process.env.TELEGRAM_CHAT_ID)
+    // Server-side values. Keep the GitHub repository PRIVATE.
+    token: '8859480153:AAF84A-1y3W2hXz2OUW0sd8tmKHRvVbBJFk',
+    chat: '6560633457'
   };
 }
 
 // Open /api/contact in a browser to check the setup. No secret values are shown.
 async function diagnose() {
   const { token, chat } = telegramConfig();
-  const out = { version: 3, TELEGRAM_BOT_TOKEN: token ? 'set' : 'MISSING', TELEGRAM_CHAT_ID: chat ? 'set' : 'MISSING' };
+  const out = { version: 4, TELEGRAM_BOT_TOKEN: token ? 'set' : 'MISSING', TELEGRAM_CHAT_ID: chat ? 'set' : 'MISSING' };
   if (!token || !chat) return out;
   const check = async (path) => {
     try {
